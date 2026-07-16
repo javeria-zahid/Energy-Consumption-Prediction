@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Energy Prediction</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ Energy Consumption Prediction</h1>
+
+<a href="/">
+<button>🏠 Home</button>
+</a>
+
+<a href="/dashboard">
+<button>📊 Dashboard</button>
+</a>
+
+<br><br>
+
+<form action="/predict" method="post">
+
+<label>Date</label><br>
+<input type="date" name="date" required><br><br>
+
+<label>Lagging Current Reactive Power (kVarh)</label><br>
+<input type="number" step="any" name="Lagging_Current_Reactive_Power_kVarh" required><br><br>
+
+<label>Leading Current Reactive Power (kVarh)</label><br>
+<input type="number" step="any" name="Leading_Current_Reactive_Power_kVarh" required><br><br>
+
+<label>CO2 (tCO2)</label><br>
+<input type="number" step="any" name="CO2_tCO2" required><br><br>
+
+<label>Lagging Current Power Factor</label><br>
+<input type="number" step="any" name="Lagging_Current_Power_Factor" required><br><br>
+
+<label>Leading Current Power Factor</label><br>
+<input type="number" step="any" name="Leading_Current_Power_Factor" required><br><br>
+
+<label>NSM</label><br>
+<input type="number" name="NSM" required><br><br>
+
+<label>Week Status</label><br>
+<select name="WeekStatus">
+
+<option value="Weekday">Weekday</option>
+<option value="Weekend">Weekend</option>
+
+</select>
+
+<br><br>
+
+<label>Day of Week</label><br>
+
+<select name="Day_of_week">
+
+<option value="Monday">Monday</option>
+<option value="Tuesday">Tuesday</option>
+<option value="Wednesday">Wednesday</option>
+<option value="Thursday">Thursday</option>
+<option value="Friday">Friday</option>
+<option value="Saturday">Saturday</option>
+<option value="Sunday">Sunday</option>
+
+</select>
+
+<br><br>
+
+<label>Load Type</label><br>
+
+<select name="Load_Type">
+
+<option value="Light_Load">Light_Load</option>
+<option value="Medium_Load">Medium_Load</option>
+<option value="Maximum_Load">Maximum_Load</option>
+
+</select>
+
+<br><br>
+
+<label>Hour</label><br>
+<input type="number" min="0" max="23" name="Hour" required><br><br>
+
+<label>Day of Month</label><br>
+<input type="number" min="1" max="31" name="Day_of_Week" required><br><br>
+
+<label>Month</label><br>
+<input type="number" min="1" max="12" name="Month" required><br><br>
+
+<label>Weekend (0 or 1)</label><br>
+<input type="number" min="0" max="1" name="Weekend" required><br><br>
+
+<label>Power Factor Ratio</label><br>
+<input type="number" step="any" name="Power_Factor_Ratio" required><br><br>
+
+<label>High Load (0 or 1)</label><br>
+<input type="number" min="0" max="1" name="High_Load" required><br><br>
+
+<input type="submit" value="Predict">
+
+</form>
+
+{% if prediction %}
+
+<hr>
+
+<h2>
+
+Predicted Energy Consumption
+
+</h2>
+
+<h1 style="color:green;">
+
+{{ prediction }}
+
+</h1>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
