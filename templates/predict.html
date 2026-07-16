@@ -13,14 +13,14 @@
     <header class="page-heading prediction-heading"><div><p class="eyebrow"><span></span> Machine-learning forecast</p><h1>Plan with <em>precision.</em></h1><p>Enter your operational conditions and get an instant energy-use forecast.</p></div><div class="steps"><span class="step active-step">1</span><i></i><span class="step">2</span><small>Enter data&nbsp;&nbsp;&nbsp; Get forecast</small></div></header>
     <div class="prediction-layout">
         <form action="/predict" method="post" class="prediction-form">
-            <section class="form-section"><div class="section-title"><span>01</span><div><h2>Time &amp; operating context</h2><p>Define when the equipment is running.</p></div></div><div class="form-grid">
-                <div class="field field-wide"><label for="date">Date</label><input id="date" type="date" name="date" required></div>
-                <div class="field"><label for="WeekStatus">Week status</label><select id="WeekStatus" name="WeekStatus"><option value="Weekday">Weekday</option><option value="Weekend">Weekend</option></select></div>
-                <div class="field"><label for="Day_of_week">Day of week</label><select id="Day_of_week" name="Day_of_week"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+            <section class="form-section"><div class="section-title"><span>01</span><div><h2>Time &amp; operating context</h2><p>Record the conditions around this operating scenario.</p></div></div><div class="form-grid">
+                <div class="field field-wide"><label for="date">Date <small>Scenario context</small></label><input id="date" type="date" name="date"></div>
+                <div class="field"><label for="WeekStatus">Week status <small>Scenario context</small></label><select id="WeekStatus" name="WeekStatus"><option value="Weekday">Weekday</option><option value="Weekend">Weekend</option></select></div>
+                <div class="field"><label for="Day_of_week">Day of week <small>Scenario context</small></label><select id="Day_of_week" name="Day_of_week"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
                 <div class="field"><label for="Hour">Hour <small>0–23</small></label><input id="Hour" type="number" min="0" max="23" name="Hour" placeholder="e.g. 14" required></div>
-                <div class="field"><label for="Day_of_Week">Day of month <small>1–31</small></label><input id="Day_of_Week" type="number" min="1" max="31" name="Day_of_Week" placeholder="e.g. 12" required></div>
+                <div class="field"><label for="Day_of_Week">Day of month <small>1–31 · Scenario context</small></label><input id="Day_of_Week" type="number" min="1" max="31" name="Day_of_Week" placeholder="e.g. 12"></div>
                 <div class="field"><label for="Month">Month <small>1–12</small></label><input id="Month" type="number" min="1" max="12" name="Month" placeholder="e.g. 8" required></div>
-                <div class="field"><label for="Load_Type">Load type</label><select id="Load_Type" name="Load_Type"><option value="Light_Load">Light load</option><option value="Medium_Load">Medium load</option><option value="Maximum_Load">Maximum load</option></select></div>
+                <div class="field"><label for="Load_Type">Load type <small>Scenario context</small></label><select id="Load_Type" name="Load_Type"><option value="Light_Load">Light load</option><option value="Medium_Load">Medium load</option><option value="Maximum_Load">Maximum load</option></select></div>
             </div></section>
             <section class="form-section"><div class="section-title"><span>02</span><div><h2>Power &amp; emissions</h2><p>Provide the latest electrical measurements.</p></div></div><div class="form-grid">
                 <div class="field"><label for="Lagging_Current_Reactive_Power_kVarh">Lagging reactive power <small>kVarh</small></label><input id="Lagging_Current_Reactive_Power_kVarh" type="number" step="any" name="Lagging_Current_Reactive_Power_kVarh" required></div>
@@ -30,7 +30,7 @@
                 <div class="field"><label for="Leading_Current_Power_Factor">Leading power factor</label><input id="Leading_Current_Power_Factor" type="number" step="any" name="Leading_Current_Power_Factor" required></div>
                 <div class="field"><label for="NSM">Seconds from midnight <small>NSM</small></label><input id="NSM" type="number" name="NSM" required></div>
                 <div class="field"><label for="Power_Factor_Ratio">Power factor ratio</label><input id="Power_Factor_Ratio" type="number" step="any" name="Power_Factor_Ratio" required></div>
-                <div class="field"><label for="Weekend">Weekend flag <small>0 or 1</small></label><input id="Weekend" type="number" min="0" max="1" name="Weekend" required></div>
+                <div class="field"><label for="Weekend">Weekend flag <small>0 or 1 · Scenario context</small></label><input id="Weekend" type="number" min="0" max="1" name="Weekend"></div>
                 <div class="field"><label for="High_Load">High-load flag <small>0 or 1</small></label><input id="High_Load" type="number" min="0" max="1" name="High_Load" required></div>
             </div></section>
             <button class="button button-primary predict-submit" type="submit">Generate forecast <span>&rarr;</span></button>

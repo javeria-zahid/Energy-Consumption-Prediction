@@ -77,8 +77,6 @@ async def predict_page(request: Request):
 async def predict(
     request: Request,
 
-    date: str = Form(...),
-
     Lagging_Current_Reactive_Power_kVarh: float = Form(...),
 
     Leading_Current_Reactive_Power_kVarh: float = Form(...),
@@ -91,19 +89,9 @@ async def predict(
 
     NSM: int = Form(...),
 
-    WeekStatus: str = Form(...),
-
-    Day_of_week: str = Form(...),
-
-    Load_Type: str = Form(...),
-
     Hour: int = Form(...),
 
-    Day_of_Week: int = Form(...),
-
     Month: int = Form(...),
-
-    Weekend: int = Form(...),
 
     Power_Factor_Ratio: float = Form(...),
 
@@ -115,8 +103,6 @@ async def predict(
     # ----------------------------------
 
     data = pd.DataFrame({
-
-        "date":[date],
 
         "Lagging_Current_Reactive.Power_kVarh":[Lagging_Current_Reactive_Power_kVarh],
 
@@ -130,19 +116,9 @@ async def predict(
 
         "NSM":[NSM],
 
-        "WeekStatus":[WeekStatus],
-
-        "Day_of_week":[Day_of_week],
-
-        "Load_Type":[Load_Type],
-
         "Hour":[Hour],
 
-        "Day_of_Week":[Day_of_Week],
-
         "Month":[Month],
-
-        "Weekend":[Weekend],
 
         "Power_Factor_Ratio":[Power_Factor_Ratio],
 
