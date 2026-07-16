@@ -1,133 +1,44 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-    <title>Energy Prediction</title>
-
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voltwise | Run prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
-
 </head>
-
 <body>
-
-<div class="container">
-
-<h1>⚡ Energy Consumption Prediction</h1>
-
-<a href="/">
-<button>🏠 Home</button>
-</a>
-
-<a href="/dashboard">
-<button>📊 Dashboard</button>
-</a>
-
-<br><br>
-
-<form action="/predict" method="post">
-
-<label>Date</label><br>
-<input type="date" name="date" required><br><br>
-
-<label>Lagging Current Reactive Power (kVarh)</label><br>
-<input type="number" step="any" name="Lagging_Current_Reactive_Power_kVarh" required><br><br>
-
-<label>Leading Current Reactive Power (kVarh)</label><br>
-<input type="number" step="any" name="Leading_Current_Reactive_Power_kVarh" required><br><br>
-
-<label>CO2 (tCO2)</label><br>
-<input type="number" step="any" name="CO2_tCO2" required><br><br>
-
-<label>Lagging Current Power Factor</label><br>
-<input type="number" step="any" name="Lagging_Current_Power_Factor" required><br><br>
-
-<label>Leading Current Power Factor</label><br>
-<input type="number" step="any" name="Leading_Current_Power_Factor" required><br><br>
-
-<label>NSM</label><br>
-<input type="number" name="NSM" required><br><br>
-
-<label>Week Status</label><br>
-<select name="WeekStatus">
-
-<option value="Weekday">Weekday</option>
-<option value="Weekend">Weekend</option>
-
-</select>
-
-<br><br>
-
-<label>Day of Week</label><br>
-
-<select name="Day_of_week">
-
-<option value="Monday">Monday</option>
-<option value="Tuesday">Tuesday</option>
-<option value="Wednesday">Wednesday</option>
-<option value="Thursday">Thursday</option>
-<option value="Friday">Friday</option>
-<option value="Saturday">Saturday</option>
-<option value="Sunday">Sunday</option>
-
-</select>
-
-<br><br>
-
-<label>Load Type</label><br>
-
-<select name="Load_Type">
-
-<option value="Light_Load">Light_Load</option>
-<option value="Medium_Load">Medium_Load</option>
-<option value="Maximum_Load">Maximum_Load</option>
-
-</select>
-
-<br><br>
-
-<label>Hour</label><br>
-<input type="number" min="0" max="23" name="Hour" required><br><br>
-
-<label>Day of Month</label><br>
-<input type="number" min="1" max="31" name="Day_of_Week" required><br><br>
-
-<label>Month</label><br>
-<input type="number" min="1" max="12" name="Month" required><br><br>
-
-<label>Weekend (0 or 1)</label><br>
-<input type="number" min="0" max="1" name="Weekend" required><br><br>
-
-<label>Power Factor Ratio</label><br>
-<input type="number" step="any" name="Power_Factor_Ratio" required><br><br>
-
-<label>High Load (0 or 1)</label><br>
-<input type="number" min="0" max="1" name="High_Load" required><br><br>
-
-<input type="submit" value="Predict">
-
-</form>
-
-{% if prediction %}
-
-<hr>
-
-<h2>
-
-Predicted Energy Consumption
-
-</h2>
-
-<h1 style="color:green;">
-
-{{ prediction }}
-
-</h1>
-
-{% endif %}
-
-</div>
-
+<main class="site-shell app-shell">
+    <nav class="navbar"><a class="brand" href="/"><span class="brand-mark">V</span>Voltwise</a><div class="nav-links"><a href="/dashboard">Insights</a><a class="nav-cta active" href="/predict">Run prediction <span>&rarr;</span></a></div></nav>
+    <header class="page-heading prediction-heading"><div><p class="eyebrow"><span></span> Machine-learning forecast</p><h1>Plan with <em>precision.</em></h1><p>Enter your operational conditions and get an instant energy-use forecast.</p></div><div class="steps"><span class="step active-step">1</span><i></i><span class="step">2</span><small>Enter data&nbsp;&nbsp;&nbsp; Get forecast</small></div></header>
+    <div class="prediction-layout">
+        <form action="/predict" method="post" class="prediction-form">
+            <section class="form-section"><div class="section-title"><span>01</span><div><h2>Time &amp; operating context</h2><p>Define when the equipment is running.</p></div></div><div class="form-grid">
+                <div class="field field-wide"><label for="date">Date</label><input id="date" type="date" name="date" required></div>
+                <div class="field"><label for="WeekStatus">Week status</label><select id="WeekStatus" name="WeekStatus"><option value="Weekday">Weekday</option><option value="Weekend">Weekend</option></select></div>
+                <div class="field"><label for="Day_of_week">Day of week</label><select id="Day_of_week" name="Day_of_week"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+                <div class="field"><label for="Hour">Hour <small>0–23</small></label><input id="Hour" type="number" min="0" max="23" name="Hour" placeholder="e.g. 14" required></div>
+                <div class="field"><label for="Day_of_Week">Day of month <small>1–31</small></label><input id="Day_of_Week" type="number" min="1" max="31" name="Day_of_Week" placeholder="e.g. 12" required></div>
+                <div class="field"><label for="Month">Month <small>1–12</small></label><input id="Month" type="number" min="1" max="12" name="Month" placeholder="e.g. 8" required></div>
+                <div class="field"><label for="Load_Type">Load type</label><select id="Load_Type" name="Load_Type"><option value="Light_Load">Light load</option><option value="Medium_Load">Medium load</option><option value="Maximum_Load">Maximum load</option></select></div>
+            </div></section>
+            <section class="form-section"><div class="section-title"><span>02</span><div><h2>Power &amp; emissions</h2><p>Provide the latest electrical measurements.</p></div></div><div class="form-grid">
+                <div class="field"><label for="Lagging_Current_Reactive_Power_kVarh">Lagging reactive power <small>kVarh</small></label><input id="Lagging_Current_Reactive_Power_kVarh" type="number" step="any" name="Lagging_Current_Reactive_Power_kVarh" required></div>
+                <div class="field"><label for="Leading_Current_Reactive_Power_kVarh">Leading reactive power <small>kVarh</small></label><input id="Leading_Current_Reactive_Power_kVarh" type="number" step="any" name="Leading_Current_Reactive_Power_kVarh" required></div>
+                <div class="field"><label for="CO2_tCO2">CO2 emissions <small>tCO2</small></label><input id="CO2_tCO2" type="number" step="any" name="CO2_tCO2" required></div>
+                <div class="field"><label for="Lagging_Current_Power_Factor">Lagging power factor</label><input id="Lagging_Current_Power_Factor" type="number" step="any" name="Lagging_Current_Power_Factor" required></div>
+                <div class="field"><label for="Leading_Current_Power_Factor">Leading power factor</label><input id="Leading_Current_Power_Factor" type="number" step="any" name="Leading_Current_Power_Factor" required></div>
+                <div class="field"><label for="NSM">Seconds from midnight <small>NSM</small></label><input id="NSM" type="number" name="NSM" required></div>
+                <div class="field"><label for="Power_Factor_Ratio">Power factor ratio</label><input id="Power_Factor_Ratio" type="number" step="any" name="Power_Factor_Ratio" required></div>
+                <div class="field"><label for="Weekend">Weekend flag <small>0 or 1</small></label><input id="Weekend" type="number" min="0" max="1" name="Weekend" required></div>
+                <div class="field"><label for="High_Load">High-load flag <small>0 or 1</small></label><input id="High_Load" type="number" min="0" max="1" name="High_Load" required></div>
+            </div></section>
+            <button class="button button-primary predict-submit" type="submit">Generate forecast <span>&rarr;</span></button>
+        </form>
+        <aside class="prediction-aside">
+            {% if prediction is not none %}<div class="result-card"><p class="eyebrow"><span></span> Forecast complete</p><h2>Predicted energy use</h2><strong>{{ prediction }}<small> kWh</small></strong><p>Based on the operating conditions you supplied.</p><div class="result-rule"></div><small>Use this estimate to plan loads and compare operating scenarios.</small></div>{% else %}<div class="aside-card"><span class="aside-icon">&#9889;</span><h2>A more informed next move.</h2><p>Your prediction will appear here after you submit the operational data.</p><div class="aside-list"><span>&#10003; Context-aware forecast</span><span>&#10003; Instant model result</span><span>&#10003; Clear energy estimate</span></div></div>{% endif %}
+        </aside>
+    </div>
+</main>
 </body>
-
 </html>

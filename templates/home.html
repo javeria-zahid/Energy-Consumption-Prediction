@@ -1,40 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Energy Consumption Prediction</title>
-
+    <title>Voltwise | Energy intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
+    <main class="site-shell home-shell">
+        <nav class="navbar">
+            <a class="brand" href="/"><span class="brand-mark">V</span>Voltwise</a>
+            <div class="nav-links">
+                <a href="/dashboard">Insights</a>
+                <a class="nav-cta" href="/predict">Run prediction <span>&rarr;</span></a>
+            </div>
+        </nav>
 
-    <div class="container">
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow"><span></span> Industrial energy intelligence</p>
+                <h1>Make every watt<br><em>work smarter.</em></h1>
+                <p class="hero-text">Forecast industrial energy consumption with a machine-learning model built to turn operational data into more confident decisions.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="/predict">Predict energy use <span>&rarr;</span></a>
+                    <a class="button button-quiet" href="/dashboard">Explore insights</a>
+                </div>
+                <div class="trust-row">
+                    <div><strong>16</strong><span>model inputs</span></div>
+                    <div><strong>24/7</strong><span>operational view</span></div>
+                    <div><strong>ML</strong><span>powered forecasts</span></div>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="energy-card">
+                    <div class="energy-card-top"><span>LIVE ENERGY FLOW</span><i></i></div>
+                    <strong>42.8 <small>kWh</small></strong>
+                    <div class="spark-bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                    <div class="energy-card-bottom"><span>Current load</span><span class="positive">+8.4%</span></div>
+                </div>
+                <div class="floating-stat"><span class="bolt">&#9889;</span><div><small>Forecast ready</small><strong>98.2% signal</strong></div></div>
+            </div>
+        </section>
 
-        <h1>⚡ Energy Consumption Prediction System</h1>
-
-        <p>
-            Welcome to the Energy Consumption Prediction Dashboard.
-            This application uses a Machine Learning model with PCA
-            deployed using FastAPI to predict industrial energy consumption.
-        </p>
-
-        <div class="buttons">
-
-            <a href="/dashboard">
-                <button>📊 View Dashboard</button>
-            </a>
-
-            <a href="/predict">
-                <button>🔮 Predict Energy</button>
-            </a>
-
-        </div>
-
-    </div>
-
+        <section class="feature-strip">
+            <p>One clear view for your energy operation</p>
+            <div><span>01</span> Analyse consumption patterns</div>
+            <div><span>02</span> Understand load drivers</div>
+            <div><span>03</span> Forecast demand with confidence</div>
+        </section>
+    </main>
 </body>
-
 </html>
