@@ -2,8 +2,6 @@
 
 ## 📌 Project Overview
 
-This project is a Machine Learning web application developed as **Week 3** of the AI/ML Internship program.
-
 The objective of this project is to predict industrial energy consumption using historical electrical measurements. The project demonstrates the complete Machine Learning workflow, including data preprocessing, dimensionality reduction using Principal Component Analysis (PCA), model training, model evaluation, and deployment through FastAPI.
 
 The application also provides an interactive web interface where users can enter electrical parameters and receive predicted energy consumption values in real time.
